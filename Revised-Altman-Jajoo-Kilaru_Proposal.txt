@@ -1,0 +1,45 @@
+Names: Daniel Altman, Daivik Jajoo, Rishith Kilaru
+Project Title: AR Laser Tag
+
+Abstract:
+Laser tag is usually played in large pre-existing arenas that require heavy physical equipment. This can be costly, and inconvenient for casual players who do not want to invest heavily into it. As such, the goal of this project is to recreate laser tag in augmented reality (AR) to improve convenience of playing laser tag while demonstrating the capabilites of current mixed-reality systems. This project will leverage the Meta Quest 3 due to its color passthrough and room-scanning abilities to combine virtual and real elements.
+
+Overview:
+The end result of this project will be an augmented reality laser tag game developed using the Meta Quest 3, the Meta XR All-in-One SDK, and the Unity Engine. Players will be able to connect locally and participate in matches within the same physical space. Necessary features include spatial mapping, colocation, and networking to ensure a real-time shared experience, as well as object occlusion to allow the real environment to realistically interact with virtual objects.
+
+Gameplay and Interaction Design:
+Each player will use Meta Quest 3 controllers as virtual laser blasters. Firing will be implemented using trigger inputs, with raycasting used for hit detection. When a raycast intersects with a player hitbox, damage will be applied based on the type of laser gun used. Players will have a health system implemented as a local variable associated with their player object. When hit, health will be reduced accordingly. If a player’s health reaches zero, they will be eliminated. If a player is not hit for a short period of time, health regeneration will occur up to a maximum value. Respawn behavior may vary depending on the selected game mode. Multiple laser gun types may be implemented, each with different damage values and behaviors.
+
+Environment Mapping and Collision:
+Before gameplay begins, the physical environment will be scanned by the Meta Quest 3 to identify static elements such as walls and permanent fixtures. These will be turned into colliders to stop lasers when they hit obstacles. Colliders will be organized using Unity layers, with the "Default" layer used as general collision, and a separate "Player" layer for damage calculation. Initial testing will be done on simple target objects before implementing player interaction.
+
+Marker-Based Interaction:
+In addition to static environment mapping, the project will incorporate marker-based AR. Visual markers, similar to QR codes, will be printed and placed on players or physical objects. These markers can be recognized by the Meta Quest 3 and used to trigger events. Our intent is to track the position and rotation of damage zones on the player and mobile objects such as shields or moving obstacles.
+
+Multiplayer and Game Flow:
+The game will support colocated multiplayer experiences. One player will host a local lobby, which other players on the same network can join. After all players have connected, a match can be started.
+
+Development Tools and Resources:
+The primary development environment for this project will be the Unity Engine, as it is fully supported by the Meta XR SDK. Blender may be used to create custom 3D models for laser guns and other game elements. For object occlusion, we will be using the Depth API to determine the distance between the Meta Quest 3 and physical obstacles, and compare that to the distance from virtual obstacles to see if objects are overlapping each other and determine whether or not to show or hide the object.
+
+For marker-based AR tracking, we will use the Mixed Reality Utility Kit (MRUK) OVR Anchors to track the markers and overlay the virtual elements on top of those. These will also have colliders, whether on the "Default" or "Player" layer and will interact with the virtual lasers.
+
+Required resources:
+- Meta Quest 3 headsets (minimum of two)
+- Unity 6.3 LTS with Android build support
+- Meta XR All-in-One SDK
+- Laptops for development
+- An open physical space for testing
+- Version control will be handled using GitHub once internet access is available.
+
+Planned Features:
+- Shared physical space through colocation
+- Local lobby and match system
+- Virtual laser guns using controller input
+- Raycast-based hit detection
+- Player hitboxes and health system
+- Multiple laser gun types
+- Static environment collision and occlusion
+- Marker-based AR tracking for players and objects
+- Sound effects and visual feedback
+- Multiple game modes (time permitting)
